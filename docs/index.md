@@ -19,6 +19,12 @@
 
 ---
 
+
+![Final Gripper and Object Handling Subsystem](final_gripper.png)
+
+*Figure 1. Final Gripper and Object Handling Subsystem.*
+
+
 ## Introduction
 
 This individual datasheet documents the design,
