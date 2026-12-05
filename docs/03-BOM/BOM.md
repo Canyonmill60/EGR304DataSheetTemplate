@@ -239,3 +239,11 @@ The final purchasing total, mechanical calibration, servo power consumption, and
 The completed Bill of Materials serves as a reference for subsystem reproduction, maintenance, troubleshooting, and future hardware improvements.
 
 
+### Downloadable Power Budget
+
+The following spreadsheet contains the updated subsystem power budget, including estimated component current consumption, voltage regulator power dissipation, and separate servo power supply requirements.
+
+[Download Final Power Budget (Excel)](Final_Power_Budget.xlsx)
+
+
+
