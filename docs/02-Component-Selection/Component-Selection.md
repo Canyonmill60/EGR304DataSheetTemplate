@@ -316,6 +316,14 @@ The gripper mechanism must open and close around lightweight objects while remai
 
 ### Final Selected Component: CKK0016 Robotic Claw
 
+
+#### Final Gripper Mechanism
+
+![Final CKK0016 Robotic Claw](Final_Gripper_Mechanism.png)
+
+*Figure: Final CKK0016 robotic claw equipped with the MG996R servo motor.*
+
+
 **Product Model:** CKK0016
 
 **Actuation:** MG996R metal-gear servo motor
