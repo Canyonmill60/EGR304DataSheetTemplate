@@ -1,9 +1,10 @@
 
+
 # PCB Design
 
 ## Overview
 
-This page documents the printed circuit board (PCB) design, fabrication, assembly, and electrical verification of the Gripper & Object Handling subsystem for Team 107's Simple Educational Robotic Arm project in EGR 304: Embedded Systems Design.
+This page documents the PCB design, fabrication, assembly, and electrical verification of the Gripper & Object Handling subsystem of Team 107's Simple Educational Robotic Arm project for EGR 304: Embedded Systems Design.
 
 The PCB was designed using KiCad and incorporates the following major components:
 
@@ -24,9 +25,9 @@ The PCB was designed using KiCad and incorporates the following major components
 
 The PCB integrates the sensing, control, communication, and power regulation circuits required for the Gripper & Object Handling subsystem.
 
-The original PCB design supported the Kitronik Klaw Mk2 servo-operated gripper. The final mechanical design uses a CKK0016 robotic claw and MG996R servo motor.
+The original PCB was designed to support the Kitronik Klaw Mk2 servo-operated gripper. The final mechanical design uses a CKK0016 robotic claw and MG996R servo motor.
 
-The replacement servo uses the existing servo control interface but has increased power requirements. A separate regulated 5 V servo power supply is recommended to reduce loading on the onboard voltage regulator.
+The replacement servo uses the existing servo control interface but has increased current requirements. A separate regulated 5 V servo power supply is recommended to reduce loading on the onboard voltage regulator.
 
 ---
 
@@ -54,21 +55,17 @@ The PCB layout was developed to provide accessible electrical connections, organ
 
 ## PCB Layout
 
-The PCB uses a two-layer design with front and back copper routing.
-
-The board was designed within the 100 mm × 100 mm size requirement.
+The PCB uses a two-layer design with front and back copper routing. The board was designed within the 100 mm × 100 mm size requirement.
 
 Component placement was selected to provide access to the microcontroller, servo connector, force sensor connection, team communication connector, and debugging features.
 
-The power supply circuitry is located near the external power input. The analog force sensor circuitry is positioned near the MCP6004 operational amplifier and microcontroller analog input.
-
-The team communication connector is located near the edge of the PCB to simplify connections to the other robotic arm subsystems.
+The power supply circuitry is located near the external power input. The analog force sensor circuitry is positioned near the operational amplifier and microcontroller analog input.
 
 ### Front PCB View
 
-<!-- Retain the original Front PCB View image link here. -->
+![Front PCB Layout](Gripper_PCB_front.png)
 
-**Figure 1:** Front three-dimensional view of the Gripper & Object Handling subsystem PCB.
+**Figure 1:** Front three-dimensional rendering of the Gripper & Object Handling subsystem PCB.
 
 The front PCB view shows the component placement, microcontroller mounting connections, operational amplifier socket, voltage regulator, passive components, connectors, status LED, pushbutton, and test points.
 
@@ -78,29 +75,29 @@ Some components may not appear in the three-dimensional rendering because their 
 
 ### Back PCB View
 
-<!-- Retain the original Back PCB View image link here. -->
+![Back PCB Layout](Gripper_PCB_back.png)
 
-**Figure 2:** Back three-dimensional view of the Gripper & Object Handling subsystem PCB.
+**Figure 2:** Back three-dimensional rendering of the Gripper & Object Handling subsystem PCB.
 
 The back PCB view shows the through-hole connections and portions of the copper routing.
 
 The two-layer construction allows electrical connections to be distributed between the front and back copper layers.
 
-### PCB Layout Overview
+---
 
-<!-- Retain the original PCB Layout Overview image link here. -->
+## PCB Layout Overview
+
+The following image shows the completed two-layer PCB layout designed in KiCad, including component placement and copper routing.
+
+![PCB Layout Overview](Gripper_PCB_Layout.png)
 
 **Figure 3:** Completed two-layer PCB layout in KiCad.
 
 The PCB layout includes the component footprints, front and back copper traces, board outline, copper zones, and electrical connections.
 
-Front copper routing is displayed in red, while back copper routing is displayed in blue in the KiCad layout.
+Front copper routing is displayed in red, while back copper routing is displayed in blue.
 
 The two-layer design provides additional routing flexibility and reduces conflicts between electrical connections.
-
----
-
-## Front and Back Copper Routing
 
 ### Front Copper Layer
 
@@ -108,15 +105,11 @@ The front copper layer provides electrical connections between components locate
 
 The routing includes power distribution, analog signals, digital control signals, and connections to the microcontroller.
 
-<!-- Add the separate front copper layout image here if available. -->
-
 ### Back Copper Layer
 
 The back copper layer provides additional routing paths for connections that cannot be completed efficiently on the front copper layer.
 
-The use of both copper layers allows the PCB to maintain a compact layout while satisfying electrical connectivity requirements.
-
-<!-- Add the separate back copper layout image here if available. -->
+The use of both copper layers allows the PCB to maintain a compact layout while satisfying the electrical connectivity requirements.
 
 ---
 
@@ -238,13 +231,20 @@ The final PCB retains the original force sensing and servo control functionality
 
 ## Design Verification
 
+![DRC Check Results](DRC_check_off.png)
+
+**Figure 4:** Final KiCad Design Rules Checker results.
+
 The completed PCB was checked using KiCad's Design Rules Checker (DRC).
 
 The DRC process evaluates electrical connectivity, routing clearances, manufacturing constraints, and consistency between the schematic and PCB layout.
 
-![Final PCB Design Rules Check](DRC_check_off.png)
+The final recorded DRC results showed:
 
-**Figure 4:** Final KiCad Design Rules Checker results.
+- **0 errors**
+- **0 warnings**
+- **0 unconnected items**
+- **0 schematic parity errors**
 
 ### Final DRC Results
 
@@ -256,15 +256,13 @@ The DRC process evaluates electrical connectivity, routing clearances, manufactu
 | Schematic parity errors | 0 |
 | Ignored tests | 3 |
 
-The recorded DRC results showed zero errors, zero warnings, zero unconnected items, and zero schematic parity errors.
-
 Three tests were configured as ignored in the recorded DRC settings.
 
 The results demonstrate that the PCB passed the enabled design rule checks.
 
 The DRC results do not independently establish correct component operation, thermal performance, or complete manufacturing suitability.
 
-The Gerber and drill files were also generated and reviewed using JLCPCB's Design for Manufacturing (DFM) checking tool.
+The Gerber and drill files were also generated and analyzed using JLCPCB's Design for Manufacturing (DFM) checking tool.
 
 ---
 
@@ -272,7 +270,7 @@ The Gerber and drill files were also generated and reviewed using JLCPCB's Desig
 
 The Gerber and drill files for the Gripper & Object Handling subsystem PCB were generated using KiCad.
 
-The manufacturing files provide the layer information and drilling instructions required to fabricate the PCB.
+These files provide the layer information and drilling instructions required for PCB manufacturing.
 
 The generated manufacturing information includes:
 
@@ -311,7 +309,7 @@ The following photographs document the actual fabricated PCB before electronic c
 
 ### Front of Unassembled PCB
 
-![Front of Unassembled PCB](PCB_Raw_Front.png)
+![Front of Unassembled PCB](PCB_Raw_Front)
 
 **Figure 5:** Front side of the fabricated Gripper & Object Handling subsystem PCB before component installation.
 
@@ -319,7 +317,7 @@ The front side provides the component footprints, solder pads, silkscreen labels
 
 ### Back of Unassembled PCB
 
-![Back of Unassembled PCB](PCB_Raw_Back.png)
+![Back of Unassembled PCB](PCB_Raw_Back)
 
 **Figure 6:** Back side of the fabricated Gripper & Object Handling subsystem PCB before component installation.
 
@@ -377,7 +375,7 @@ The following photographs document the actual assembled Gripper & Object Handlin
 
 ### Front of Assembled PCB
 
-![Front of Assembled PCB](PCB_Assembled_Front.png)
+![Front of Assembled PCB](PCB_Assembled_Front)
 
 **Figure 7:** Front side of the assembled Gripper & Object Handling subsystem PCB.
 
@@ -387,7 +385,7 @@ The assembled PCB provides the electrical hardware required for force sensing, s
 
 ### Back of Assembled PCB
 
-![Back of Assembled PCB](PCB_Assembled_Back.png)
+![Back of Assembled PCB](PCB_Assembled_Back)
 
 **Figure 8:** Back side of the assembled Gripper & Object Handling subsystem PCB.
 
@@ -593,7 +591,7 @@ These limitations provide opportunities for future improvements discussed in the
 
 ## KiCad Project Files
 
-The complete KiCad design project includes the schematic, PCB layout, and associated design resources.
+The complete KiCad design project, including the schematic, PCB layout, and custom footprint libraries, is available below.
 
 The project files provide the electronic design information required for troubleshooting, modification, reproduction, and future hardware development.
 
@@ -605,23 +603,24 @@ The project files provide the electronic design information required for trouble
 
 The PCB layout PDF provides an additional documentation format for reviewing the front and back PCB layers.
 
-<!-- Insert the PCB layout PDF download link when available. -->
+*Front and back PCB layout PDF download link will be added here.*
 
 ---
 
 ## PCB Design Resources
 
-The following downloadable files provide the electronic design and manufacturing resources for the Gripper & Object Handling subsystem.
-
 | Resource | Download |
 |---|---|
+| Front PCB rendering | [View Front PCB](Gripper_PCB_front.png) |
+| Back PCB rendering | [View Back PCB](Gripper_PCB_back.png) |
+| PCB layout overview | [View PCB Layout](Gripper_PCB_Layout.png) |
+| Final DRC results | [View DRC Results](DRC_check_off.png) |
 | Gerber and drill files | [Download Gerber ZIP](Gripper_Subsystem_Gerbers.zip.zip) |
 | Complete KiCad project | [Download KiCad Project ZIP](Gripper_KiCad_Project.zip) |
-| Unassembled PCB front photograph | [View Photograph](PCB_Raw_Front.png) |
-| Unassembled PCB back photograph | [View Photograph](PCB_Raw_Back.png) |
-| Assembled PCB front photograph | [View Photograph](PCB_Assembled_Front.png) |
-| Assembled PCB back photograph | [View Photograph](PCB_Assembled_Back.png) |
-| Final DRC results | [View DRC Results](DRC_check_off.png) |
+| Unassembled PCB front photograph | [View Photograph](PCB_Raw_Front) |
+| Unassembled PCB back photograph | [View Photograph](PCB_Raw_Back) |
+| Assembled PCB front photograph | [View Photograph](PCB_Assembled_Front) |
+| Assembled PCB back photograph | [View Photograph](PCB_Assembled_Back) |
 
 The manufacturing archive contains the files prepared for PCB fabrication.
 
@@ -654,4 +653,5 @@ The completed PCB provides a functional electrical foundation for the robotic gr
 Future improvements include more efficient power regulation, dedicated servo power distribution, improved component footprint verification, force sensor calibration, and complete team integration testing.
 
 **Final Status:** PCB design, fabrication, assembly, and individual electrical verification completed. Physical PCB photographs included. Additional mechanical calibration, power measurements, and full team integration verification remain outstanding.
+
 
