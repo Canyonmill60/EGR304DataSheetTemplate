@@ -27,7 +27,7 @@
 
     
       
-        <title>Welcome - EGR 304 Data Sheet Template</title>
+        <title>EGR 304 Data Sheet Template</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#introduction" class="md-skip">
+        <a href="#welcome" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Welcome
+              Home
             
           </span>
         </div>
@@ -198,7 +198,7 @@
   
     
   
-  Welcome
+  Home
 
       </a>
     </li>
@@ -408,12 +408,14 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
   <span class="md-ellipsis">
-    Welcome
+    Home
   </span>
   
 
@@ -424,7 +426,7 @@
         
   
   <span class="md-ellipsis">
-    Welcome
+    Home
   </span>
   
 
@@ -435,6 +437,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -450,10 +454,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Introduction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#project-summary" class="md-nav__link">
     <span class="md-ellipsis">
       Project Summary
@@ -461,8 +464,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       My Contribution
@@ -470,9 +473,31 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#subsystem-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subsystem Features
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasheet-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Datasheet Navigation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Team Project
+    </span>
+  </a>
   
 </li>
       
@@ -835,6 +860,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -849,10 +876,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Introduction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#project-summary" class="md-nav__link">
     <span class="md-ellipsis">
       Project Summary
@@ -860,8 +886,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       My Contribution
@@ -869,9 +895,31 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#subsystem-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subsystem Features
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasheet-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Datasheet Navigation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Team Project
+    </span>
+  </a>
   
 </li>
       
@@ -898,41 +946,209 @@
   
 
 
-  <h1>Welcome</h1>
+<hr />
+<h1 id="welcome">Welcome</h1>
+<div align="center">
 
-<p><center>
-<font size= "6">(Canyon Miller) Datasheet</font><br>
-as part of<br>
-<font size= "8"> Project Name</font><br>
-for<br>
-<font size= "5"> Team 107 </font><br></p>
-<p><strong>Submission: month, DD, YYYY</strong>
-</center></p>
+## Canyon Miller — Individual Datasheet
+
+### Simple Educational Robotic Arm
+
+**EGR 304 — Embedded Systems Design**
+
+**Team 107**
+
+**Fall 2026**
+
+**Submission: [December 2, 2026 ]**
+
+</div>
+
+<hr />
 <h2 id="introduction">Introduction</h2>
+<p>This individual datasheet documents the design,
+development, fabrication, programming, and testing
+of the Gripper and Object Handling subsystem for
+Team 107's Simple Educational Robotic Arm project.</p>
+<p>The purpose of this datasheet is to provide a
+technical reference for the subsystem and explain
+the engineering decisions made throughout the
+semester. It includes component selection, circuit
+design, PCB development, embedded software,
+hardware testing, and recommendations for future
+improvements.</p>
+<p>The project applies embedded systems concepts,
+including analog signal conditioning, analog-to-digital
+conversion, pulse-width modulation, digital
+communication, and actuator control.</p>
+<h2 id="project-summary">Project Summary</h2>
+<p>The Simple Educational Robotic Arm is designed to
+demonstrate the operation of an integrated robotic
+system through an accessible educational platform.</p>
+<p>The system combines multiple subsystems that work
+together to control arm movement, positioning,
+and object handling.</p>
+<p>My subsystem is responsible for gripping, holding,
+and releasing objects while monitoring the pressure
+applied by the robotic claw.</p>
+<p>The gripper uses a servo motor controlled by a
+PIC18F57Q43 Curiosity Nano microcontroller.
+An FSR 402 force-sensitive resistor measures
+gripping pressure, while an MCP6004 operational
+amplifier conditions the sensor signal before it
+is processed by the microcontroller.</p>
+<p>Force feedback allows the firmware to limit further
+closing when a selected pressure threshold is reached.
+This approach is intended to improve object handling
+and reduce the risk of damaging fragile objects.</p>
+<p>The subsystem also exchanges control and feedback
+signals with the other team subsystems through an
+eight-pin communication connector.</p>
+<p>Additional information about the overall robotic arm,
+team organization, product requirements, and system
+design can be found on the team report website.</p>
+<p><a href="https://egr304-2026-f-107.github.io/">Team 107 — Project Report</a></p>
+<h2 id="my-contribution">My Contribution</h2>
+<p>My primary responsibility for Team 107 was the design
+and development of the Gripper and Object Handling
+subsystem.</p>
+<p>Throughout the semester, I was responsible for:</p>
 <ul>
-<li>This needs to be updated so that a reader gets an idea of the purpose of this datasheet.</li>
+<li>Developing the individual subsystem block diagram.</li>
+<li>Selecting hardware components within a $60 budget.</li>
+<li>Designing the force-sensing circuit.</li>
+<li>Implementing analog signal conditioning using
+  the MCP6004 operational amplifier.</li>
+<li>Designing the individual schematic using KiCad.</li>
+<li>Creating and routing a custom printed circuit board.</li>
+<li>Selecting and ordering hardware components.</li>
+<li>Soldering and assembling the PCB.</li>
+<li>Performing continuity and power verification.</li>
+<li>Developing embedded firmware using MPLAB X and MCC.</li>
+<li>Implementing PWM control for the servo motor.</li>
+<li>Implementing force-based gripping control.</li>
+<li>Developing communication interfaces for team
+  subsystem integration.</li>
+<li>Testing and troubleshooting the hardware and software.</li>
+<li>Documenting the design and identifying potential
+  improvements.</li>
 </ul>
-<h3 id="project-summary">Project Summary</h3>
-<ul>
-<li>This needs to be updated to reflect <ins>your version</ins> of the team project, so when shared not via the team's report, the reader gets an idea of the direction of the project and how your work will contribute to the overall success.</li>
-<li>Add context that ties into the link to your <a href="https://embedded-systems-design.github.io/EGR304TeamTemplate/">team report.</a></li>
-</ul>
-<h3 id="my-contribution">My Contribution</h3>
-<ul>
-<li>This needs to be updated to reflect a team introduction</li>
-<li>Content should also help an unfamiliar reader navigate to areas of interest. Information like:</li>
-</ul>
-<p>To review the details listed of the material used to construct the subsection, you can review it in the <a href="https://embedded-systems-design.github.io/EGR304DataSheetTemplate/03-BOM/BOM/">"BOM"</a> section of the datasheet.</p>
-<p>For all the sections</p>
+<p>The final subsystem combines mechanical, electrical,
+and software components to contribute to the overall
+operation of the educational robotic arm.</p>
+<h2 id="subsystem-features">Subsystem Features</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td>Force sensor</td>
+<td>Interlink FSR 402</td>
+</tr>
+<tr>
+<td>Signal conditioning</td>
+<td>MCP6004 operational amplifier</td>
+</tr>
+<tr>
+<td>Actuator</td>
+<td>MG996R servo motor</td>
+</tr>
+<tr>
+<td>Gripper</td>
+<td>CKK0016 robotic claw</td>
+</tr>
+<tr>
+<td>PCB power input</td>
+<td>External 9 V supply</td>
+</tr>
+<tr>
+<td>Voltage regulation</td>
+<td>L7805 voltage regulator</td>
+</tr>
+<tr>
+<td>Team interface</td>
+<td>Eight-pin connector</td>
+</tr>
+<tr>
+<td>Status indicators</td>
+<td>PCB diode LED and Curiosity Nano user LED</td>
+</tr>
+<tr>
+<td>PCB design software</td>
+<td>KiCad</td>
+</tr>
+<tr>
+<td>Firmware development</td>
+<td>MPLAB X and MCC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="datasheet-navigation">Datasheet Navigation</h2>
+<p>The following sections provide detailed information
+about the development of my subsystem.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual Block Diagram</td>
+<td>System architecture, signal flow, and subsystem connections.</td>
+</tr>
+<tr>
+<td>Component Selection</td>
+<td>Hardware selection and engineering decisions.</td>
+</tr>
+<tr>
+<td>Power Budget</td>
+<td>Estimated electrical power requirements.</td>
+</tr>
+<tr>
+<td>Schematic Design</td>
+<td>Electrical connections and circuit design.</td>
+</tr>
+<tr>
+<td>PCB Design</td>
+<td>Board layout, fabrication, assembly, and testing.</td>
+</tr>
+<tr>
+<td>Bill of Materials</td>
+<td>Components, quantities, and hardware costs.</td>
+</tr>
+<tr>
+<td>Hardware V2.0</td>
+<td>Proposed improvements for future hardware revisions.</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Final firmware and supporting project files.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the website navigation menu to access each section.</p>
+<hr />
+<h2 id="team-project">Team Project</h2>
+<p><strong>Team:</strong> 107</p>
+<p><strong>Project:</strong> Simple Educational Robotic Arm</p>
+<p><strong>Individual Subsystem:</strong> Gripper and Object Handling</p>
+<p><a href="https://egr304-2026-f-107.github.io/">Visit the Team 107 Website</a></p>
 
 
 
 
 
 
-
-  
-  
 
 
 
