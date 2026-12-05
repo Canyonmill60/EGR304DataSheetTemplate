@@ -309,7 +309,7 @@ The following photographs document the actual fabricated PCB before electronic c
 
 ### Front of Unassembled PCB
 
-![Front of Unassembled PCB](PCB_Raw_Front)
+![Front of Unassembled PCB](PCB_Raw_Front.png)
 
 **Figure 5:** Front side of the fabricated Gripper & Object Handling subsystem PCB before component installation.
 
@@ -317,7 +317,7 @@ The front side provides the component footprints, solder pads, silkscreen labels
 
 ### Back of Unassembled PCB
 
-![Back of Unassembled PCB](PCB_Raw_Back)
+![Back of Unassembled PCB](PCB_Raw_Back.png)
 
 **Figure 6:** Back side of the fabricated Gripper & Object Handling subsystem PCB before component installation.
 
@@ -375,7 +375,7 @@ The following photographs document the actual assembled Gripper & Object Handlin
 
 ### Front of Assembled PCB
 
-![Front of Assembled PCB](PCB_Assembled_Front)
+![Front of Assembled PCB](PCB_Assembled_Front.png)
 
 **Figure 7:** Front side of the assembled Gripper & Object Handling subsystem PCB.
 
@@ -385,7 +385,7 @@ The assembled PCB provides the electrical hardware required for force sensing, s
 
 ### Back of Assembled PCB
 
-![Back of Assembled PCB](PCB_Assembled_Back)
+![Back of Assembled PCB](PCB_Assembled_Back.png)
 
 **Figure 8:** Back side of the assembled Gripper & Object Handling subsystem PCB.
 
