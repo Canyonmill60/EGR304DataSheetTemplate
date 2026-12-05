@@ -838,28 +838,19 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#pcb-layout-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      PCB Layout Overview
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#front-and-back-copper-routing" class="md-nav__link">
+  <a href="#pcb-layout-overview" class="md-nav__link">
     <span class="md-ellipsis">
-      Front and Back Copper Routing
+      PCB Layout Overview
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Front and Back Copper Routing">
+    <nav class="md-nav" aria-label="PCB Layout Overview">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1372,7 +1363,7 @@
 
 <h1 id="pcb-design">PCB Design</h1>
 <h2 id="overview">Overview</h2>
-<p>This page documents the printed circuit board (PCB) design, fabrication, assembly, and electrical verification of the Gripper &amp; Object Handling subsystem for Team 107's Simple Educational Robotic Arm project in EGR 304: Embedded Systems Design.</p>
+<p>This page documents the PCB design, fabrication, assembly, and electrical verification of the Gripper &amp; Object Handling subsystem of Team 107's Simple Educational Robotic Arm project for EGR 304: Embedded Systems Design.</p>
 <p>The PCB was designed using KiCad and incorporates the following major components:</p>
 <ul>
 <li>PIC18F57Q43 Curiosity Nano microcontroller</li>
@@ -1391,8 +1382,8 @@
 <li>Supporting resistors and capacitors</li>
 </ul>
 <p>The PCB integrates the sensing, control, communication, and power regulation circuits required for the Gripper &amp; Object Handling subsystem.</p>
-<p>The original PCB design supported the Kitronik Klaw Mk2 servo-operated gripper. The final mechanical design uses a CKK0016 robotic claw and MG996R servo motor.</p>
-<p>The replacement servo uses the existing servo control interface but has increased power requirements. A separate regulated 5 V servo power supply is recommended to reduce loading on the onboard voltage regulator.</p>
+<p>The original PCB was designed to support the Kitronik Klaw Mk2 servo-operated gripper. The final mechanical design uses a CKK0016 robotic claw and MG996R servo motor.</p>
+<p>The replacement servo uses the existing servo control interface but has increased current requirements. A separate regulated 5 V servo power supply is recommended to reduce loading on the onboard voltage regulator.</p>
 <hr />
 <h2 id="pcb-design-requirements">PCB Design Requirements</h2>
 <table>
@@ -1460,43 +1451,34 @@
 <p>The PCB layout was developed to provide accessible electrical connections, organized component placement, and reliable signal routing.</p>
 <hr />
 <h2 id="pcb-layout">PCB Layout</h2>
-<p>The PCB uses a two-layer design with front and back copper routing.</p>
-<p>The board was designed within the 100 mm × 100 mm size requirement.</p>
+<p>The PCB uses a two-layer design with front and back copper routing. The board was designed within the 100 mm × 100 mm size requirement.</p>
 <p>Component placement was selected to provide access to the microcontroller, servo connector, force sensor connection, team communication connector, and debugging features.</p>
-<p>The power supply circuitry is located near the external power input. The analog force sensor circuitry is positioned near the MCP6004 operational amplifier and microcontroller analog input.</p>
-<p>The team communication connector is located near the edge of the PCB to simplify connections to the other robotic arm subsystems.</p>
+<p>The power supply circuitry is located near the external power input. The analog force sensor circuitry is positioned near the operational amplifier and microcontroller analog input.</p>
 <h3 id="front-pcb-view">Front PCB View</h3>
-<!-- Retain the original Front PCB View image link here. -->
-
-<p><strong>Figure 1:</strong> Front three-dimensional view of the Gripper &amp; Object Handling subsystem PCB.</p>
+<p><img alt="Front PCB Layout" src="Gripper_PCB_front.png" /></p>
+<p><strong>Figure 1:</strong> Front three-dimensional rendering of the Gripper &amp; Object Handling subsystem PCB.</p>
 <p>The front PCB view shows the component placement, microcontroller mounting connections, operational amplifier socket, voltage regulator, passive components, connectors, status LED, pushbutton, and test points.</p>
 <p>Components are positioned on the front side of the PCB to simplify assembly, inspection, and troubleshooting.</p>
 <p>Some components may not appear in the three-dimensional rendering because their footprints do not include associated 3D models.</p>
 <h3 id="back-pcb-view">Back PCB View</h3>
-<!-- Retain the original Back PCB View image link here. -->
-
-<p><strong>Figure 2:</strong> Back three-dimensional view of the Gripper &amp; Object Handling subsystem PCB.</p>
+<p><img alt="Back PCB Layout" src="Gripper_PCB_back.png" /></p>
+<p><strong>Figure 2:</strong> Back three-dimensional rendering of the Gripper &amp; Object Handling subsystem PCB.</p>
 <p>The back PCB view shows the through-hole connections and portions of the copper routing.</p>
 <p>The two-layer construction allows electrical connections to be distributed between the front and back copper layers.</p>
-<h3 id="pcb-layout-overview">PCB Layout Overview</h3>
-<!-- Retain the original PCB Layout Overview image link here. -->
-
+<hr />
+<h2 id="pcb-layout-overview">PCB Layout Overview</h2>
+<p>The following image shows the completed two-layer PCB layout designed in KiCad, including component placement and copper routing.</p>
+<p><img alt="PCB Layout Overview" src="Gripper_PCB_Layout.png" /></p>
 <p><strong>Figure 3:</strong> Completed two-layer PCB layout in KiCad.</p>
 <p>The PCB layout includes the component footprints, front and back copper traces, board outline, copper zones, and electrical connections.</p>
-<p>Front copper routing is displayed in red, while back copper routing is displayed in blue in the KiCad layout.</p>
+<p>Front copper routing is displayed in red, while back copper routing is displayed in blue.</p>
 <p>The two-layer design provides additional routing flexibility and reduces conflicts between electrical connections.</p>
-<hr />
-<h2 id="front-and-back-copper-routing">Front and Back Copper Routing</h2>
 <h3 id="front-copper-layer">Front Copper Layer</h3>
 <p>The front copper layer provides electrical connections between components located on the front side of the PCB.</p>
 <p>The routing includes power distribution, analog signals, digital control signals, and connections to the microcontroller.</p>
-<!-- Add the separate front copper layout image here if available. -->
-
 <h3 id="back-copper-layer">Back Copper Layer</h3>
 <p>The back copper layer provides additional routing paths for connections that cannot be completed efficiently on the front copper layer.</p>
-<p>The use of both copper layers allows the PCB to maintain a compact layout while satisfying electrical connectivity requirements.</p>
-<!-- Add the separate back copper layout image here if available. -->
-
+<p>The use of both copper layers allows the PCB to maintain a compact layout while satisfying the electrical connectivity requirements.</p>
 <hr />
 <h2 id="component-placement-and-routing">Component Placement and Routing</h2>
 <h3 id="microcontroller-placement">Microcontroller Placement</h3>
@@ -1730,10 +1712,17 @@
 <p>The final PCB retains the original force sensing and servo control functionality while supporting the updated team communication interface.</p>
 <hr />
 <h2 id="design-verification">Design Verification</h2>
+<p><img alt="DRC Check Results" src="DRC_check_off.png" /></p>
+<p><strong>Figure 4:</strong> Final KiCad Design Rules Checker results.</p>
 <p>The completed PCB was checked using KiCad's Design Rules Checker (DRC).</p>
 <p>The DRC process evaluates electrical connectivity, routing clearances, manufacturing constraints, and consistency between the schematic and PCB layout.</p>
-<p><img alt="Final PCB Design Rules Check" src="DRC_check_off.png" /></p>
-<p><strong>Figure 4:</strong> Final KiCad Design Rules Checker results.</p>
+<p>The final recorded DRC results showed:</p>
+<ul>
+<li><strong>0 errors</strong></li>
+<li><strong>0 warnings</strong></li>
+<li><strong>0 unconnected items</strong></li>
+<li><strong>0 schematic parity errors</strong></li>
+</ul>
 <h3 id="final-drc-results">Final DRC Results</h3>
 <table>
 <thead>
@@ -1765,15 +1754,14 @@
 </tr>
 </tbody>
 </table>
-<p>The recorded DRC results showed zero errors, zero warnings, zero unconnected items, and zero schematic parity errors.</p>
 <p>Three tests were configured as ignored in the recorded DRC settings.</p>
 <p>The results demonstrate that the PCB passed the enabled design rule checks.</p>
 <p>The DRC results do not independently establish correct component operation, thermal performance, or complete manufacturing suitability.</p>
-<p>The Gerber and drill files were also generated and reviewed using JLCPCB's Design for Manufacturing (DFM) checking tool.</p>
+<p>The Gerber and drill files were also generated and analyzed using JLCPCB's Design for Manufacturing (DFM) checking tool.</p>
 <hr />
 <h2 id="pcb-manufacturing-files">PCB Manufacturing Files</h2>
 <p>The Gerber and drill files for the Gripper &amp; Object Handling subsystem PCB were generated using KiCad.</p>
-<p>The manufacturing files provide the layer information and drilling instructions required to fabricate the PCB.</p>
+<p>These files provide the layer information and drilling instructions required for PCB manufacturing.</p>
 <p>The generated manufacturing information includes:</p>
 <ul>
 <li>Front copper layer</li>
@@ -1798,11 +1786,11 @@
 <h2 id="unassembled-pcb-photographs">Unassembled PCB Photographs</h2>
 <p>The following photographs document the actual fabricated PCB before electronic component installation.</p>
 <h3 id="front-of-unassembled-pcb">Front of Unassembled PCB</h3>
-<p><img alt="Front of Unassembled PCB" src="PCB_Raw_Front.png" /></p>
+<p><img alt="Front of Unassembled PCB" src="PCB_Raw_Front" /></p>
 <p><strong>Figure 5:</strong> Front side of the fabricated Gripper &amp; Object Handling subsystem PCB before component installation.</p>
 <p>The front side provides the component footprints, solder pads, silkscreen labels, and electrical connection locations required for assembly.</p>
 <h3 id="back-of-unassembled-pcb">Back of Unassembled PCB</h3>
-<p><img alt="Back of Unassembled PCB" src="PCB_Raw_Back.png" /></p>
+<p><img alt="Back of Unassembled PCB" src="PCB_Raw_Back" /></p>
 <p><strong>Figure 6:</strong> Back side of the fabricated Gripper &amp; Object Handling subsystem PCB before component installation.</p>
 <p>The back side provides additional copper routing and through-hole solder connections.</p>
 <p>These photographs document the physical PCB produced from the electronic design and manufacturing files.</p>
@@ -1840,12 +1828,12 @@
 <h2 id="fully-assembled-pcb-photographs">Fully Assembled PCB Photographs</h2>
 <p>The following photographs document the actual assembled Gripper &amp; Object Handling subsystem PCB after component installation and soldering.</p>
 <h3 id="front-of-assembled-pcb">Front of Assembled PCB</h3>
-<p><img alt="Front of Assembled PCB" src="PCB_Assembled_Front.png" /></p>
+<p><img alt="Front of Assembled PCB" src="PCB_Assembled_Front" /></p>
 <p><strong>Figure 7:</strong> Front side of the assembled Gripper &amp; Object Handling subsystem PCB.</p>
 <p>The front photograph documents the physical component installation and final PCB assembly.</p>
 <p>The assembled PCB provides the electrical hardware required for force sensing, servo control, power regulation, and team communication.</p>
 <h3 id="back-of-assembled-pcb">Back of Assembled PCB</h3>
-<p><img alt="Back of Assembled PCB" src="PCB_Assembled_Back.png" /></p>
+<p><img alt="Back of Assembled PCB" src="PCB_Assembled_Back" /></p>
 <p><strong>Figure 8:</strong> Back side of the assembled Gripper &amp; Object Handling subsystem PCB.</p>
 <p>The back photograph documents the soldered through-hole connections and physical assembly of the electronic components.</p>
 <p>The assembled PCB was inspected and electrically tested before subsystem operation.</p>
@@ -2080,17 +2068,15 @@
 <p>These limitations provide opportunities for future improvements discussed in the Hardware V2.0 section.</p>
 <hr />
 <h2 id="kicad-project-files">KiCad Project Files</h2>
-<p>The complete KiCad design project includes the schematic, PCB layout, and associated design resources.</p>
+<p>The complete KiCad design project, including the schematic, PCB layout, and custom footprint libraries, is available below.</p>
 <p>The project files provide the electronic design information required for troubleshooting, modification, reproduction, and future hardware development.</p>
 <p><a href="Gripper_KiCad_Project.zip">Download Complete KiCad Project</a></p>
 <hr />
 <h2 id="pcb-layout-pdf">PCB Layout PDF</h2>
 <p>The PCB layout PDF provides an additional documentation format for reviewing the front and back PCB layers.</p>
-<!-- Insert the PCB layout PDF download link when available. -->
-
+<p><em>Front and back PCB layout PDF download link will be added here.</em></p>
 <hr />
 <h2 id="pcb-design-resources">PCB Design Resources</h2>
-<p>The following downloadable files provide the electronic design and manufacturing resources for the Gripper &amp; Object Handling subsystem.</p>
 <table>
 <thead>
 <tr>
@@ -2099,6 +2085,22 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Front PCB rendering</td>
+<td><a href="Gripper_PCB_front.png">View Front PCB</a></td>
+</tr>
+<tr>
+<td>Back PCB rendering</td>
+<td><a href="Gripper_PCB_back.png">View Back PCB</a></td>
+</tr>
+<tr>
+<td>PCB layout overview</td>
+<td><a href="Gripper_PCB_Layout.png">View PCB Layout</a></td>
+</tr>
+<tr>
+<td>Final DRC results</td>
+<td><a href="DRC_check_off.png">View DRC Results</a></td>
+</tr>
 <tr>
 <td>Gerber and drill files</td>
 <td><a href="Gripper_Subsystem_Gerbers.zip.zip">Download Gerber ZIP</a></td>
@@ -2109,23 +2111,19 @@
 </tr>
 <tr>
 <td>Unassembled PCB front photograph</td>
-<td><a href="PCB_Raw_Front.png">View Photograph</a></td>
+<td><a href="PCB_Raw_Front">View Photograph</a></td>
 </tr>
 <tr>
 <td>Unassembled PCB back photograph</td>
-<td><a href="PCB_Raw_Back.png">View Photograph</a></td>
+<td><a href="PCB_Raw_Back">View Photograph</a></td>
 </tr>
 <tr>
 <td>Assembled PCB front photograph</td>
-<td><a href="PCB_Assembled_Front.png">View Photograph</a></td>
+<td><a href="PCB_Assembled_Front">View Photograph</a></td>
 </tr>
 <tr>
 <td>Assembled PCB back photograph</td>
-<td><a href="PCB_Assembled_Back.png">View Photograph</a></td>
-</tr>
-<tr>
-<td>Final DRC results</td>
-<td><a href="DRC_check_off.png">View DRC Results</a></td>
+<td><a href="PCB_Assembled_Back">View Photograph</a></td>
 </tr>
 </tbody>
 </table>
