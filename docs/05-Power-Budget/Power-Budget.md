@@ -1,45 +1,62 @@
 ---
 title: Power Budget
 ---
+
+# Power Budget
+
 ## Overview
 
-This page documents the electrical power budget for Team 107's Simple Educational Robotic Arm, focusing on the Gripper and Object Handling subsystem.
+This page documents the electrical power budget for Team 107's Simple Educational Robotic Arm, focusing on the Gripper & Object Handling subsystem.
 
-The purpose of the power budget is to estimate the operating and peak current requirements of the subsystem, determine its electrical power consumption, and evaluate whether the selected power supply and voltage regulator can safely support the connected components.
+The purpose of the power budget is to estimate the operating and peak current requirements, determine electrical power consumption, and evaluate whether the selected power supplies and voltage regulator can support the connected components.
 
-The gripper subsystem includes the following major electrical components:
+The final subsystem includes the following major electrical components:
 
 - PIC18F57Q43 Curiosity Nano microcontroller
-- Kitronik Klaw Mk2 servo-operated gripper
+- CKK0016 robotic claw
+- MG996R servo motor
 - Interlink Electronics FSR 402 force sensor
 - MCP6004 operational amplifier
 - L7805 linear voltage regulator
-- Debug LED and associated resistors
+- External and onboard status LEDs
+- Analog voltage-divider circuitry
 - Power connectors and supporting circuitry
 
-The subsystem uses a nominal 9 V external power input, which passes through a fuse and an L7805 regulator to produce a nominal 5 V rail for the external circuitry. The PIC18F57Q43 Curiosity Nano is powered separately through USB.
+The subsystem uses a nominal 9 V external power input, which passes through a 1 A glass fuse and an L7805 voltage regulator to produce a nominal 5 V rail.
 
-The calculations will account for operating current, peak current, voltage regulator power dissipation, and supply capacity. Values that have not yet been verified will be identified as estimates or pending measurements.
+The PIC18F57Q43 Curiosity Nano is intended to receive regulated power from the PCB during standalone operation rather than through USB.
 
-The final power supply suitability will be determined after verifying the servo's peak current and the regulator's thermal limitations.
+Due to the increased current requirements of the replacement MG996R servo motor, a separate regulated 5 V servo power supply is recommended.
+
+All current values that have not been measured are identified as engineering estimates.
+
+---
 
 ## Electrical Component Power Requirements
 
-**Table 1: Gripper Subsystem Power Budget**
+### Table 1: Estimated Onboard Electronics Power Budget
 
-| Component | Quantity | Supply Voltage | Operating Current | Peak Current | Power Source |
-|---|---:|---|---|---|---|
-| Kitronik Klaw Mk2 servo | 1 | 5 V nominal | TBD | TBD (stall) | External 5 V rail |
-| PIC18F57Q43 Curiosity Nano | 1 | USB (5 V input) | TBD | TBD | USB |
-| MCP6004 operational amplifier | 1 IC | 5 V nominal | TBD | TBD | External 5 V rail |
-| FSR 402 and 10 kΩ resistor | 1 circuit | 5 V nominal | TBD | TBD | External 5 V rail |
-| Debug LED and 330 Ω resistor | 1 circuit | 5 V nominal | TBD | TBD | External 5 V rail |
-| L7805 voltage regulator | 1 | 9 V input / 5 V output | TBD | TBD | External 9 V supply |
+| Component | Quantity | Supply Voltage | Estimated Current | Estimated Power |
+|---|---:|---:|---:|---:|
+| PIC18F57Q43 Curiosity Nano | 1 | 5 V | 25 mA | 125 mW |
+| MCP6004 operational amplifier | 1 | 5 V | 1 mA | 5 mW |
+| FSR 402 voltage-divider circuit | 1 | 5 V | 0.5 mA | 2.5 mW |
+| External status LED | 1 | 5 V | 10 mA | 50 mW |
+| Onboard status LED | 1 | 5 V | 5 mA | 25 mW |
+| Supporting circuitry | 1 | 5 V | 5 mA | 25 mW |
+| **Estimated Total** | | **5 V** | **46.5 mA** | **232.5 mW** |
 
-**Note:** The FSR 402 is a variable resistor. Its current depends on the resistance of the sensor and its voltage-divider resistor.
+The table uses conservative planning estimates for the onboard electronic components.
 
-**Current Status:** The table reflects the updated schematic. Operating and peak currents must be calculated or verified before finalizing the power budget.
+The supporting circuitry allowance includes additional resistor networks, analog feedback circuitry, and other connected electronic loads.
 
+The microcontroller current estimate excludes the separately listed status LED loads.
+
+The MG996R servo motor is excluded from the onboard electronics subtotal because a separate regulated servo power supply is recommended.
+
+These estimates do not establish the measured or worst-case current consumption of the fabricated subsystem.
+
+---
 
 ## Power Budget Calculations
 
@@ -47,384 +64,517 @@ The final power supply suitability will be determined after verifying the servo'
 
 Electrical power is calculated using:
 
-**P = V × I**
+$$P=VI$$
 
 Where:
 
-- P = Electrical power in watts (W)
-- V = Supply voltage in volts (V)
-- I = Current in amperes (A)
+- P = Electrical power in watts
+- V = Supply voltage in volts
+- I = Current in amperes
 
-For the external 5 V power supply:
+For a nominal 5 V supply:
 
-**P = 5 × I**
+$$P=5I$$
 
-For example, if a component draws 0.5 A at 5 V:
+For example, a component drawing 0.5 A at 5 V consumes:
 
-**P = 5 × 0.5 = 2.5 W**
-
-This is an example calculation, not a measured component current.
+$$P=5(0.5)=2.5\text{ W}$$
 
 ### Equation 2: Total Supply Current
 
-The total current drawn from the external supply is the sum of the current drawn by the servo, logic power circuitry, sensors, and other connected loads:
+The estimated onboard electronics current is calculated by adding the individual loads connected to the regulated 5 V rail.
 
-**I_total = I_servo + I_logic_input + I_other_5V**
+$$I_{PCB}=I_{PIC}+I_{MCP6004}+I_{FSR}+I_{LEDs}+I_{support}$$
 
-The logic input current must include the effect of any 3.3 V regulator and its efficiency or quiescent current. Currents on different voltage rails must not simply be added without accounting for the power conversion method.
+$$I_{PCB}=25+1+0.5+10+5+5$$
+
+$$I_{PCB}=46.5\text{ mA}$$
+
+The estimated PCB load power is:
+
+$$P_{PCB}=5(0.0465)$$
+
+$$P_{PCB}=0.2325\text{ W}$$
 
 ### Equation 3: Peak Current Requirement
 
-The external power supply must be capable of supporting the maximum expected simultaneous current draw:
+The selected power supply must support the maximum expected simultaneous current draw.
 
-**I_supply_rated >= I_total_peak**
+$$I_{supply,rated}\geq I_{load,peak}$$
 
-A suitable design margin should be added after verifying the actual peak currents.
+Additional current margin should be included to accommodate startup conditions, load variations, and transient current requirements.
 
-### Equation 4: FSR 402 Voltage Divider Current
+The actual peak current must be verified before final power supply suitability can be confirmed.
 
-The FSR 402 is connected in a voltage-divider circuit with a
-10 kΩ resistor and a nominal 5 V supply.
+---
 
-The current is calculated using:
+## FSR 402 Voltage Divider Current
 
-I_FSR = V / (R1 + R_FSR)
+The FSR 402 is connected in a voltage-divider circuit with a 10 kΩ resistor and a nominal 5 V supply.
 
-Assuming the FSR resistance approaches 0 Ω under maximum force:
+The divider current is calculated using:
 
-I_FSR,max = 5 V / (10,000 Ω + 0 Ω)
+$$I_{FSR}=\frac{V_{CC}}{R_1+R_{FSR}}$$
 
-I_FSR,max = 0.0005 A = 0.5 mA
+Assuming the FSR resistance approaches zero under maximum applied pressure:
 
-Maximum divider power:
+$$I_{FSR,max}=\frac{5}{10000+0}$$
 
-P_FSR,max = V × I
+$$I_{FSR,max}=0.0005\text{ A}$$
 
-P_FSR,max = 5 V × 0.0005 A
+$$I_{FSR,max}=0.5\text{ mA}$$
 
-P_FSR,max = 0.0025 W = 2.5 mW
+The maximum nominal divider power is:
 
-Therefore, the FSR voltage-divider circuit draws no more than
-approximately 0.5 mA from the nominal 5 V supply, assuming
-the stated 10 kΩ series resistance.
+$$P_{FSR,max}=VI$$
 
+$$P_{FSR,max}=5(0.0005)$$
 
-### Debug LED Current and Power Calculation
+$$P_{FSR,max}=0.0025\text{ W}$$
 
-The debug LED uses a 330 Ω current-limiting resistor.
+$$P_{FSR,max}=2.5\text{ mW}$$
 
-Assuming a 5 V supply and an LED forward voltage of 2 V:
+The force sensor voltage-divider circuit therefore draws no more than approximately 0.5 mA under the stated nominal supply and resistance assumptions.
 
-I_LED = (V_supply - V_LED) / R3
+---
 
-I_LED = (5 V - 2 V) / 330 Ω
+## MCP6004 Operational Amplifier Power Calculation
 
-I_LED = 0.00909 A = 9.09 mA
+The MCP6004 is a quad operational amplifier used to buffer and condition the FSR 402 analog signal.
 
-The total circuit power consumption is:
+For the typical-current calculation, the supply current is estimated as 100 µA per amplifier.
 
-P_LED = V_supply × I_LED
+The estimated total quiescent current is:
 
-P_LED = 5 V × 0.00909 A
+$$I_{MCP6004}=4(100\text{ µA})$$
 
-P_LED = 0.0455 W = 45.5 mW
+$$I_{MCP6004}=400\text{ µA}$$
 
-The estimated debug LED circuit current is 9.09 mA
-when the LED is on, assuming a 5 V drive voltage.
+$$I_{MCP6004}=0.4\text{ mA}$$
 
-This is a preliminary estimate. The actual current
-and power source depend on the PIC output voltage
-and the LED forward voltage.
+The corresponding power consumption at 5 V is:
 
+$$P_{MCP6004}=5(0.0004)$$
 
-### MCP6004 Operational Amplifier Power Calculation
+$$P_{MCP6004}=0.002\text{ W}$$
 
-The MCP6004 is a quad operational amplifier used to
-condition the FSR 402 force sensor signal.
+$$P_{MCP6004}=2\text{ mW}$$
 
-For this preliminary calculation, the typical supply
-current is estimated as 100 µA per amplifier.
+A higher planning allowance of 1 mA is used in the final power budget table to account for additional current requirements and output loading.
 
-Total estimated current:
+The actual current depends on operating conditions and connected loads.
 
-I_MCP6004 = 4 × 100 µA
+---
 
-I_MCP6004 = 400 µA = 0.4 mA
+## External Status LED Current and Power
 
-Power consumption at 5 V:
+The external status LED uses a 330 Ω current-limiting resistor.
 
-P_MCP6004 = V × I
+Assuming a nominal GPIO output voltage of 5 V and an LED forward voltage of 2 V:
 
-P_MCP6004 = 5 V × 0.0004 A
+$$I_{LED}=\frac{V_{GPIO}-V_F}{R_3}$$
 
-P_MCP6004 = 0.002 W = 2 mW
+$$I_{LED}=\frac{5-2}{330}$$
 
-The MCP6004 is estimated to consume approximately
-0.4 mA and 2 mW under typical conditions.
+$$I_{LED}=0.00909\text{ A}$$
 
-These values are preliminary estimates and must be
-checked against the component datasheet. The final
-power budget must also consider worst-case supply
-current and output loading.
+$$I_{LED}=9.09\text{ mA}$$
 
+The estimated total LED circuit power is:
 
-### Kitronik Klaw Mk2 Servo Power Calculation
+$$P_{LED}=5(0.00909)$$
 
-Manufacturer: Kitronik
-Part Number: 25104
-Included Motor: Mini 180-degree servo
-Specified Operating Voltage: 3 V to 6 V
-Design Supply Voltage: 5 V
+$$P_{LED}=0.04545\text{ W}$$
 
-The servo operates the robotic gripper by opening
-and closing its jaws.
+$$P_{LED}\approx45.5\text{ mW}$$
 
-Electrical power is calculated using:
+A rounded planning estimate of 10 mA and 50 mW is included in the onboard power budget.
 
-P = V × I
+Actual current depends on the LED forward voltage, GPIO output voltage, and operating duty cycle.
 
-Operating power:
-P_operating = 5 V × I_operating
+---
 
-Peak stall power:
-P_stall = 5 V × I_stall
+## Analog GRIP_FORCE Feedback Circuit
 
-The manufacturer confirms the operating voltage
-range but does not specify operating or stall
-current in the published kit specifications.
+The MCP6004 output is connected to a secondary voltage divider consisting of R5 and R6.
 
-Operating Current: TBD
-Stall Current: TBD
-Operating Power: TBD
-Peak Power: TBD
+The nominal resistance values are:
 
-The current requirements must be verified before
-confirming the suitability of the L7805 regulator.
+| Component | Resistance |
+|---|---:|
+| R5 | 10 kΩ |
+| R6 | 18 kΩ |
 
-Source:
-https://kitronik.co.uk/products/25104-klaw-mk2-robotic-gripper-kit
+The maximum nominal unloaded divider current is:
 
+$$I_{divider}=\frac{5}{10000+18000}$$
 
-### L7805 Voltage Regulator Power Dissipation
+$$I_{divider}=0.0001786\text{ A}$$
 
-The gripper subsystem uses an L7805 linear voltage
-regulator to convert the external 9 V supply to a
-nominal 5 V output.
+$$I_{divider}\approx0.179\text{ mA}$$
 
-Input Voltage = 9 V
-Output Voltage = 5 V
+The divider power consumption is:
 
-Voltage drop:
+$$P_{divider}=5(0.0001786)$$
 
-V_drop = 9 V - 5 V = 4 V
+$$P_{divider}\approx0.893\text{ mW}$$
 
-Approximate regulator power dissipation:
+The nominal maximum feedback voltage is:
 
-P_regulator = (V_in - V_out) × I_load
+$$V_{GRIP\_FORCE}=5\frac{18}{10+18}$$
 
-P_regulator = 4 V × I_load
+$$V_{GRIP\_FORCE}\approx3.21\text{ V}$$
 
-Example calculations:
+This circuit provides reduced analog gripping pressure feedback through J2 pin 7.
 
-| Load Current | Regulator Power Dissipation |
-|---|---|
+The divider current is covered by the planning allowances for the analog and supporting circuitry.
+
+The actual output voltage and current depend on the installed resistor values and receiving circuit input impedance.
+
+---
+
+## MG996R Servo Motor Power Calculation
+
+The original Kitronik Klaw Mk2 gripper was replaced with a CKK0016 robotic claw and MG996R servo motor.
+
+The replacement servo has increased current requirements compared with the original smaller servo.
+
+The MG996R represents the largest potential electrical load within the Gripper & Object Handling subsystem.
+
+The following values are engineering planning assumptions rather than measured current specifications for the installed servo.
+
+### Table 2: Estimated Servo Power Requirements
+
+| Operating Condition | Supply Voltage | Assumed Current | Estimated Power |
+|---|---:|---:|---:|
+| Idle | 5 V | 100 mA | 0.5 W |
+| Normal movement | 5 V | 500 mA | 2.5 W |
+| Increased mechanical load | 5 V | 1 A | 5 W |
+| Potential peak or stall condition | 5 V | 2.5 A | 12.5 W |
+
+### Normal Operating Power
+
+$$P_{servo,operating}=5(0.5)$$
+
+$$P_{servo,operating}=2.5\text{ W}$$
+
+### Assumed Peak Power
+
+$$P_{servo,peak}=5(2.5)$$
+
+$$P_{servo,peak}=12.5\text{ W}$$
+
+The actual operating and peak currents must be verified using the installed servo and gripping mechanism.
+
+Prolonged servo stall conditions should be avoided because they can cause excessive current consumption, heating, and mechanical damage.
+
+---
+
+## L7805 Voltage Regulator Power Dissipation
+
+The L7805 linear voltage regulator converts the nominal 9 V input to a nominal 5 V output.
+
+| Parameter | Value |
+|---|---:|
+| Input voltage | 9 V |
+| Output voltage | 5 V |
+| Voltage drop | 4 V |
+| Estimated onboard load current | 46.5 mA |
+
+The approximate regulator power dissipation is calculated using:
+
+$$P_{regulator}=(V_{in}-V_{out})I_{load}$$
+
+$$P_{regulator}=(9-5)(0.0465)$$
+
+$$P_{regulator}=0.186\text{ W}$$
+
+$$P_{regulator}=186\text{ mW}$$
+
+This calculation neglects regulator quiescent current.
+
+### Table 3: Regulator Dissipation at Different Load Currents
+
+| Load Current | Estimated Regulator Dissipation |
+|---:|---:|
+| 46.5 mA | 0.186 W |
 | 100 mA | 0.4 W |
 | 250 mA | 1.0 W |
 | 500 mA | 2.0 W |
 | 750 mA | 3.0 W |
 | 1000 mA | 4.0 W |
 
-The L7805 dissipates the voltage difference between
-its input and output as heat.
+The table illustrates how regulator power dissipation increases with load current.
 
-The regulator's thermal suitability depends on the
-total load current, ambient temperature, package,
-and available heatsinking.
+These calculations do not establish that the regulator can safely operate at every listed current.
 
-The servo's operating and stall current must be
-verified before the regulator can be approved for
-the final design.
+The regulator's thermal suitability depends on its package, ambient temperature, available heatsinking, and actual operating conditions.
 
-These values are examples, not measured load currents.
+---
 
+## Voltage Regulator Efficiency
 
-### Total Subsystem Current and Power
+The ideal efficiency of the linear voltage regulator is calculated using:
 
-The total current requirement is calculated by
-combining the loads connected to the external
-regulated 5 V supply.
+$$\eta=\frac{V_{out}}{V_{in}}\times100\%$$
 
-Preliminary known loads:
+$$\eta=\frac{5}{9}\times100\%$$
 
-MCP6004 amplifier = 0.40 mA
-FSR 402 voltage divider = 0.50 mA maximum
+$$\eta\approx55.6\%$$
 
-Combined estimated current:
+Approximately 44.4% of the ideal input power is dissipated by the regulator as heat.
 
-I_known = 0.40 + 0.50
+The actual efficiency will be slightly lower when regulator quiescent current is included.
 
-I_known = 0.90 mA
+A switching voltage regulator could provide improved efficiency in a future hardware revision.
 
-Combined estimated power:
+---
 
-P_known = 5 V × 0.0009 A
+## Total PCB Current and Power
 
-P_known = 0.0045 W = 4.5 mW
+The estimated onboard current is:
 
-The servo current has not yet been verified.
+$$I_{PCB}=46.5\text{ mA}$$
 
-Total external current:
+The estimated regulated load power is:
 
-I_external = I_servo + I_other_external_loads
+$$P_{load}=5(0.0465)$$
 
-The debug LED supply connection must be verified
-before including it in the external load total.
+$$P_{load}=0.2325\text{ W}$$
 
-The PIC18F57Q43 Curiosity Nano is powered
-separately through USB and is not included
-in the external 9 V supply current.
+The estimated regulator dissipation is:
 
-The external supply current and regulator power
-dissipation cannot be finalized until the servo's
-operating and peak current requirements are known.
+$$P_{regulator}=0.186\text{ W}$$
 
-The 0.90 mA value is a preliminary subtotal,
-not the complete subsystem current requirement.
+The approximate 9 V input power is:
 
+$$P_{input}=9(0.0465)$$
 
+$$P_{input}=0.4185\text{ W}$$
 
-### Calculation Status
+The input power can also be calculated by adding the regulated load power and regulator dissipation:
 
-The final total current and power requirements are pending confirmation of the MG90S servo current, PIC board power consumption, sensor module current, regulator configuration, and external power supply current rating.
+$$P_{input}=P_{load}+P_{regulator}$$
 
+$$P_{input}=0.2325+0.186$$
+
+$$P_{input}=0.4185\text{ W}$$
+
+### Table 4: Final Estimated PCB Power Summary
+
+| Parameter | Estimated Value |
+|---|---:|
+| External input voltage | 9 V |
+| Regulated PCB voltage | 5 V |
+| Onboard load current | 46.5 mA |
+| Onboard load power | 232.5 mW |
+| Regulator dissipation | 186 mW |
+| Approximate input power | 418.5 mW |
+| Ideal regulator efficiency | 55.6% |
+| Input fuse rating | 1 A |
+
+The servo motor is excluded from the PCB subtotal because the proposed power configuration uses a separate servo supply.
+
+---
+
+## Combined Subsystem Power Requirements
+
+The total subsystem input power includes the estimated PCB input power and the power delivered by the separate servo supply.
+
+### Normal Operating Condition
+
+$$P_{system,operating}=P_{PCB,input}+P_{servo,operating}$$
+
+$$P_{system,operating}=0.4185+2.5$$
+
+$$P_{system,operating}=2.9185\text{ W}$$
+
+### Assumed Peak Servo Condition
+
+$$P_{system,peak}=P_{PCB,input}+P_{servo,peak}$$
+
+$$P_{system,peak}=0.4185+12.5$$
+
+$$P_{system,peak}=12.9185\text{ W}$$
+
+### Table 5: Combined Estimated Power Requirements
+
+| Operating Condition | PCB Input Power | Servo Power | Combined Power |
+|---|---:|---:|---:|
+| Servo idle | 0.4185 W | 0.5 W | 0.9185 W |
+| Normal movement | 0.4185 W | 2.5 W | 2.9185 W |
+| Increased mechanical load | 0.4185 W | 5 W | 5.4185 W |
+| Assumed peak servo condition | 0.4185 W | 12.5 W | 12.9185 W |
+
+These calculations represent estimated DC power delivered by the two supplies.
+
+They exclude power supply conversion losses and regulator quiescent current.
+
+The peak calculation assumes the estimated PCB load remains constant during the servo peak condition. It does not establish a verified worst-case subsystem power requirement.
+
+---
 
 ## External Power Supply Selection
 
-The Gripper & Object Handling subsystem is designed
-to use an external 9 V DC power supply.
+The subsystem uses a nominal 9 V external input for the PCB electronics.
 
-The external 9 V input passes through a 1 A fuse
-before reaching the L7805 linear voltage regulator.
+The external input passes through a 1 A glass fuse before reaching the L7805 voltage regulator.
 
-The L7805 provides a nominal 5 V output for the
-external gripper and sensor circuitry.
+A separate regulated 5 V supply is recommended for the MG996R servo motor.
 
-The PIC18F57Q43 Curiosity Nano is powered separately
-through its USB connection.
+### Table 6: Recommended Power Supply Configuration
 
-### Power Supply Requirements
+| Supply | Voltage | Candidate Current Rating | Purpose |
+|---|---:|---:|---|
+| PCB power supply | 9 V DC | 1 A | Onboard sensing and control electronics |
+| Servo power supply | 5 V DC | 3 A | MG996R servo motor |
 
-External Input Voltage: 9 V DC
-Regulated Output Voltage: 5 V DC
-Input Fuse Rating: 1 A
-External Supply Current Rating: TBD
-Servo Operating Current: TBD
-Servo Stall Current: TBD
+The listed supply ratings are recommendations and must be verified against the available hardware and actual load requirements.
 
-### Supply Power Calculation
+### PCB Supply Capacity
 
-The available input power is calculated using:
+For a candidate 9 V, 1 A power supply:
 
-P_supply = V_supply × I_supply
+$$P_{PCB,supply}=9(1)$$
 
-P_supply = 9 V × I_supply
+$$P_{PCB,supply}=9\text{ W}$$
 
-For illustration, a 9 V supply rated at 1 A
-would provide up to 9 W of rated input power.
+### Servo Supply Capacity
 
-This is an example, not confirmation that the
-selected power supply has a 1 A rating.
+For a candidate 5 V, 3 A power supply:
 
-### Voltage Regulator Considerations
+$$P_{servo,supply}=5(3)$$
 
-The L7805 drops approximately 4 V between its
-input and output.
+$$P_{servo,supply}=15\text{ W}$$
 
-P_regulator ≈ 4 V × I_load
+The rated power capacity is not the same as the actual operating power consumption.
 
-The regulator dissipates this power as heat.
+The candidate servo supply provides an assumed current margin of:
 
-The regulator's output current capability depends
-on its thermal conditions and component ratings.
+$$I_{margin}=3-2.5$$
 
-The 1 A input fuse does not guarantee that the
-regulator or servo is protected against all
-overcurrent or overheating conditions.
+$$I_{margin}=0.5\text{ A}$$
 
-### Current Status
+Relative to the assumed peak servo current:
 
-The 9 V input and 5 V regulated output match the
-intended schematic architecture.
+$$Margin=\frac{0.5}{2.5}\times100\%$$
 
-However, the external supply current rating,
-servo peak current, and regulator thermal
-performance still require verification.
+$$Margin=20\%$$
 
-The final power supply suitability cannot yet
-be confirmed.
+The adequacy of this margin depends on the actual servo peak current and power supply transient response.
 
+---
 
-### Candidate Supply Calculation
+## Power Distribution and Protection
 
-**P = V x I**
+The onboard PCB and recommended separate servo supply must share a common electrical ground.
 
-**P = 5 V x 3 A = 15 W**
+The positive output of the separate servo supply must not be connected directly to the PCB's regulated 5 V output.
 
-A 5 V, 3 A supply can provide up to 15 W of rated output power. This does not mean the robotic arm continuously consumes 15 W.
+When using a separate servo power supply:
 
-**Supply Status:** Candidate only; not yet selected or verified.
+- The servo signal wire connects to J1 pin 1.
+- The servo positive power wire connects to the separate regulated 5 V supply.
+- The servo ground connects to the common electrical ground.
+- The servo positive power wire remains disconnected from J1 pin 2.
 
-Before final selection, the combined peak current of all connected subsystems must be calculated, including the MG90S servo and microcontroller circuitry. Appropriate current margin, wiring capacity, and protection must also be considered.
+The 1 A input fuse provides overcurrent protection for the PCB input circuit.
 
+The fuse does not guarantee protection against all regulator overheating conditions or servo faults.
+
+The separate servo power circuit requires appropriate current protection and wiring capacity.
+
+The team communication connector is intended for control and feedback signals rather than servo power distribution.
+
+---
+
+## Hardware Verification
+
+Individual PCB power and continuity testing were completed during subsystem assembly and bring-up.
+
+| Verification Item | Status |
+|---|---|
+| PCB continuity testing | Passed |
+| PCB power check | Passed |
+| Regulated supply operation | Passed individual power check |
+| Force sensor response | Passed |
+| MCP6004 signal conditioning | Passed |
+| External LED operation | Passed |
+| Team interface electrical testing | Passed individual tests |
+| Total PCB current measurement | Additional verification required |
+| Servo operating current measurement | Additional verification required |
+| Servo peak current measurement | Additional verification required |
+| Regulator temperature measurement | Additional verification required |
+| Separate servo supply verification | Additional verification required |
+| Full team power integration | Additional verification required |
+
+The individual electrical check-offs demonstrate that the fabricated PCB passed its reported initial electrical verification.
+
+They do not establish the actual maximum current consumption or long-term thermal performance of the complete subsystem.
+
+---
 
 ## Power Budget Excel File
 
-The preliminary power budget spreadsheet contains
-the component current estimates, power calculations,
-and regulator power requirements for the Gripper
-and Object Handling subsystem.
+The updated power budget spreadsheet contains the component current estimates, power calculations, regulator power dissipation, and recommended servo supply requirements.
 
 [Download Gripper Power Budget Excel File](Team107_Gripper_Power_Budget_Preliminary.xlsx)
 
+The original spreadsheet filename is retained to maintain compatibility with the existing datasheet download link.
+
+The spreadsheet documents the updated subsystem design and identifies unverified electrical values as estimates.
+
+---
+
+## Future Power System Improvements
+
+Several potential improvements were identified during the development and testing of the subsystem.
+
+- Replace the L7805 linear regulator with a higher-efficiency switching regulator.
+- Provide a dedicated high-current servo power rail.
+- Add appropriate servo power circuit protection.
+- Improve power distribution and grounding.
+- Add bulk capacitance near the servo power connection where required.
+- Measure actual operating and peak current consumption.
+- Verify regulator temperature during sustained operation.
+- Verify voltage stability during servo startup and movement.
+- Improve electrical compatibility between the team subsystems.
+
+These improvements could increase power efficiency, reduce regulator heating, and improve subsystem reliability.
+
+Additional design improvements are discussed in the Hardware V2.0 section of this datasheet.
+
+---
 
 ## Conclusions
 
-The updated power budget documents the electrical
-requirements of Team 107's Gripper & Object
-Handling subsystem.
+The updated power budget documents the electrical requirements of Team 107's Gripper & Object Handling subsystem.
 
-The design uses an external 9 V DC supply and an
-L7805 linear voltage regulator to provide a
-nominal 5 V rail for the gripper and associated
-electronics.
+The final design uses a nominal 9 V external PCB input and an L7805 linear voltage regulator to provide a nominal 5 V rail for the onboard electronics.
 
-The PIC18F57Q43 Curiosity Nano is powered
-separately through USB.
+The original Kitronik Klaw Mk2 gripper was replaced with a CKK0016 robotic claw and MG996R servo motor.
 
-The preliminary calculations indicate:
+The estimated electrical requirements are summarized below.
 
-- FSR voltage-divider maximum current: 0.50 mA
-- MCP6004 estimated typical current: 0.40 mA
-- Combined preliminary current: 0.90 mA
-- Combined preliminary power: 4.5 mW
-- Regulator voltage drop: 4 V
-- Regulator dissipation: approximately 4 W per
-  ampere of 5 V load current
+| Parameter | Estimated Result |
+|---|---:|
+| Onboard electronics current | 46.5 mA |
+| Onboard electronics power | 232.5 mW |
+| Regulator power dissipation | 186 mW |
+| Approximate PCB input power | 418.5 mW |
+| Ideal regulator efficiency | 55.6% |
+| Assumed normal servo power | 2.5 W |
+| Assumed peak servo power | 12.5 W |
+| Combined normal operating power | 2.92 W |
+| Combined assumed peak power | 12.92 W |
 
-The debug LED current has been estimated separately,
-pending confirmation of its actual drive voltage.
+The MG996R servo represents the largest potential electrical load in the subsystem.
 
-The Kitronik Klaw Mk2 servo is expected to be a
-major electrical load. Its operating and stall
-current requirements remain unverified.
+A separate regulated 5 V servo power supply is recommended to reduce loading on the L7805 voltage regulator and improve power distribution reliability.
 
-Before the design is finalized, the servo current,
-external power supply rating, regulator thermal
-performance, and actual wiring connections must
-be confirmed.
+Individual PCB power and electrical testing were completed successfully.
 
-Final Status: Preliminary power budget calculations
-completed. Final supply and regulator suitability
-remain pending verification.
+Actual total current consumption, servo peak current, regulator thermal performance, and complete team power integration require additional verification.
 
-**Final Status:** Preliminary power budget completed; numerical current verification and final supply selection remain pending.
+**Final Status:** Updated power budget calculations completed. Individual PCB electrical verification completed. Final current measurements and power supply suitability remain subject to verification.
+upply selection remain pending.
