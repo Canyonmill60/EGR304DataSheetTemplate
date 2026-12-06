@@ -1,21 +1,24 @@
 
-# Welcome
 
 <div align="center">
 
-## Canyon Miller — Individual Datasheet
+<h1>Canyon Miller — Individual Datasheet</h1>
 
-### Simple Educational Robotic Arm
+<h2>Simple Educational Robotic Arm</h2>
 
-**EGR 304 — Embedded Systems Design**
+<h3>Gripper &amp; Object Handling Subsystem</h3>
 
-**Team 107**
-
-**Fall 2026**
-
-**Submission: [December 2, 2026 ]**
+<p>
+<strong>EGR 304 — Embedded Systems Design</strong><br>
+<strong>Team 107</strong><br>
+<strong>Fall 2026</strong><br>
+<strong>Submission: December 2, 2026</strong>
+</p>
 
 </div>
+
+---
+
 
 ---
 
